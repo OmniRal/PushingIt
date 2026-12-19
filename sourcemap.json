@@ -3795,151 +3795,6 @@
 							]
 						},
 						{
-							"name": "Particles",
-							"className": "Folder",
-							"children": [
-								{
-									"name": "GenericParticles",
-									"className": "Part",
-									"children": [
-										{
-											"name": "RainbowSquares",
-											"className": "ParticleEmitter",
-											"filePaths": [],
-											"children": []
-										},
-										{
-											"name": "RainbowSquares2",
-											"className": "ParticleEmitter",
-											"filePaths": [],
-											"children": []
-										},
-										{
-											"name": "Cheer",
-											"className": "ParticleEmitter",
-											"filePaths": [],
-											"children": []
-										},
-										{
-											"name": "ExplosionSmoke",
-											"className": "ParticleEmitter",
-											"filePaths": [],
-											"children": []
-										},
-										{
-											"name": "Crisps",
-											"className": "ParticleEmitter",
-											"filePaths": [],
-											"children": []
-										},
-										{
-											"name": "Fire",
-											"className": "ParticleEmitter",
-											"filePaths": [],
-											"children": []
-										},
-										{
-											"name": "FireBurstBits",
-											"className": "ParticleEmitter",
-											"filePaths": [],
-											"children": []
-										},
-										{
-											"name": "Steam",
-											"className": "ParticleEmitter",
-											"filePaths": [],
-											"children": []
-										},
-										{
-											"name": "Sweat",
-											"className": "ParticleEmitter",
-											"filePaths": [],
-											"children": []
-										},
-										{
-											"name": "Drips",
-											"className": "ParticleEmitter",
-											"filePaths": [],
-											"children": []
-										},
-										{
-											"name": "AnvilLines",
-											"className": "ParticleEmitter",
-											"filePaths": [],
-											"children": []
-										},
-										{
-											"name": "AnvilRainbowSquares",
-											"className": "ParticleEmitter",
-											"filePaths": [],
-											"children": []
-										}
-									],
-									"filePaths": [
-										"Assets/Replicated/Particles/GenericParticles.rbxm"
-									]
-								},
-								{
-									"name": "TextDisplay",
-									"className": "Part",
-									"children": [
-										{
-											"name": "Gui",
-											"className": "BillboardGui",
-											"filePaths": [],
-											"children": [
-												{
-													"name": "Container",
-													"className": "CanvasGroup",
-													"filePaths": [],
-													"children": [
-														{
-															"name": "SmallPointInjury",
-															"className": "TextLabel",
-															"filePaths": [],
-															"children": [
-																{
-																	"name": "Stroke",
-																	"className": "UIStroke",
-																	"filePaths": [],
-																	"children": []
-																}
-															]
-														},
-														{
-															"name": "NPCStreakAdd",
-															"className": "TextLabel",
-															"filePaths": [],
-															"children": [
-																{
-																	"name": "Stroke",
-																	"className": "UIStroke",
-																	"filePaths": [],
-																	"children": []
-																},
-																{
-																	"name": "Gradient",
-																	"className": "UIGradient",
-																	"filePaths": [],
-																	"children": []
-																}
-															]
-														}
-													]
-												}
-											]
-										}
-									],
-									"filePaths": [
-										"Assets/Replicated/Particles/TextDisplay.rbxm"
-									]
-								}
-							],
-							"filePaths": [
-								"Assets/Replicated/Particles"
-							]
-						},
-						{
 							"name": "Player",
 							"className": "Folder",
 							"children": [
@@ -4905,19 +4760,6 @@
 											]
 										},
 										{
-											"name": "Notification",
-											"className": "Sound",
-											"filePaths": [],
-											"children": [
-												{
-													"name": "DistortionSoundEffect",
-													"className": "DistortionSoundEffect",
-													"filePaths": [],
-													"children": []
-												}
-											]
-										},
-										{
 											"name": "ToastNotification",
 											"className": "Sound",
 											"filePaths": [],
@@ -5347,6 +5189,12 @@
 																			"className": "Frame",
 																			"filePaths": [],
 																			"children": [
+																				{
+																					"name": "ListLayout",
+																					"className": "UIListLayout",
+																					"filePaths": [],
+																					"children": []
+																				},
 																				{
 																					"name": "ChargePower",
 																					"className": "Frame",
@@ -6236,12 +6084,6 @@
 																							]
 																						}
 																					]
-																				},
-																				{
-																					"name": "ListLayout",
-																					"className": "UIListLayout",
-																					"filePaths": [],
-																					"children": []
 																				}
 																			]
 																		}
@@ -8233,94 +8075,6 @@
 											]
 										},
 										{
-											"name": "OG_ToastNotification",
-											"className": "CanvasGroup",
-											"filePaths": [],
-											"children": [
-												{
-													"name": "Stroke",
-													"className": "UIStroke",
-													"filePaths": [],
-													"children": []
-												},
-												{
-													"name": "InfoBox",
-													"className": "Frame",
-													"filePaths": [],
-													"children": [
-														{
-															"name": "Title",
-															"className": "TextLabel",
-															"filePaths": [],
-															"children": []
-														},
-														{
-															"name": "Extra",
-															"className": "TextLabel",
-															"filePaths": [],
-															"children": []
-														},
-														{
-															"name": "Padding",
-															"className": "UIPadding",
-															"filePaths": [],
-															"children": []
-														},
-														{
-															"name": "ListLayout",
-															"className": "UIListLayout",
-															"filePaths": [],
-															"children": []
-														},
-														{
-															"name": "UIFlexItem",
-															"className": "UIFlexItem",
-															"filePaths": [],
-															"children": []
-														},
-														{
-															"name": "Description",
-															"className": "TextLabel",
-															"filePaths": [],
-															"children": []
-														}
-													]
-												},
-												{
-													"name": "IconBox",
-													"className": "Frame",
-													"filePaths": [],
-													"children": [
-														{
-															"name": "Icon",
-															"className": "ImageLabel",
-															"filePaths": [],
-															"children": [
-																{
-																	"name": "Stroke",
-																	"className": "UIStroke",
-																	"filePaths": [],
-																	"children": []
-																}
-															]
-														}
-													]
-												},
-												{
-													"name": "Padding",
-													"className": "UIPadding",
-													"filePaths": [],
-													"children": []
-												},
-												{
-													"name": "Button",
-													"className": "ImageButton",
-													"filePaths": [],
-													"children": []
-												}
-											]
-										},
-										{
 											"name": "Template_ToastNotification",
 											"className": "CanvasGroup",
 											"filePaths": [],
@@ -8330,63 +8084,6 @@
 													"className": "UIStroke",
 													"filePaths": [],
 													"children": []
-												},
-												{
-													"name": "InfoBox",
-													"className": "Frame",
-													"filePaths": [],
-													"children": [
-														{
-															"name": "Title",
-															"className": "TextLabel",
-															"filePaths": [],
-															"children": []
-														},
-														{
-															"name": "Description",
-															"className": "TextLabel",
-															"filePaths": [],
-															"children": []
-														},
-														{
-															"name": "Padding",
-															"className": "UIPadding",
-															"filePaths": [],
-															"children": []
-														},
-														{
-															"name": "ListLayout",
-															"className": "UIListLayout",
-															"filePaths": [],
-															"children": []
-														},
-														{
-															"name": "UIFlexItem",
-															"className": "UIFlexItem",
-															"filePaths": [],
-															"children": []
-														}
-													]
-												},
-												{
-													"name": "IconBox",
-													"className": "Frame",
-													"filePaths": [],
-													"children": [
-														{
-															"name": "Icon",
-															"className": "ImageLabel",
-															"filePaths": [],
-															"children": [
-																{
-																	"name": "Stroke",
-																	"className": "UIStroke",
-																	"filePaths": [],
-																	"children": []
-																}
-															]
-														}
-													]
 												},
 												{
 													"name": "Padding",
@@ -8517,6 +8214,159 @@
 							],
 							"filePaths": [
 								"Assets/Replicated/UIs"
+							]
+						},
+						{
+							"name": "FX",
+							"className": "Folder",
+							"children": [
+								{
+									"name": "BaseLaunchTrail",
+									"className": "Trail",
+									"children": [],
+									"filePaths": [
+										"Assets/Replicated/FX/BaseLaunchTrail.rbxm"
+									]
+								},
+								{
+									"name": "GenericFX",
+									"className": "Part",
+									"children": [
+										{
+											"name": "RainbowSquares",
+											"className": "ParticleEmitter",
+											"filePaths": [],
+											"children": []
+										},
+										{
+											"name": "RainbowSquares2",
+											"className": "ParticleEmitter",
+											"filePaths": [],
+											"children": []
+										},
+										{
+											"name": "Cheer",
+											"className": "ParticleEmitter",
+											"filePaths": [],
+											"children": []
+										},
+										{
+											"name": "ExplosionSmoke",
+											"className": "ParticleEmitter",
+											"filePaths": [],
+											"children": []
+										},
+										{
+											"name": "Crisps",
+											"className": "ParticleEmitter",
+											"filePaths": [],
+											"children": []
+										},
+										{
+											"name": "Fire",
+											"className": "ParticleEmitter",
+											"filePaths": [],
+											"children": []
+										},
+										{
+											"name": "FireBurstBits",
+											"className": "ParticleEmitter",
+											"filePaths": [],
+											"children": []
+										},
+										{
+											"name": "Steam",
+											"className": "ParticleEmitter",
+											"filePaths": [],
+											"children": []
+										},
+										{
+											"name": "Sweat",
+											"className": "ParticleEmitter",
+											"filePaths": [],
+											"children": []
+										},
+										{
+											"name": "Drips",
+											"className": "ParticleEmitter",
+											"filePaths": [],
+											"children": []
+										},
+										{
+											"name": "AnvilLines",
+											"className": "ParticleEmitter",
+											"filePaths": [],
+											"children": []
+										},
+										{
+											"name": "AnvilRainbowSquares",
+											"className": "ParticleEmitter",
+											"filePaths": [],
+											"children": []
+										}
+									],
+									"filePaths": [
+										"Assets/Replicated/FX/GenericFX.rbxm"
+									]
+								},
+								{
+									"name": "TextDisplay",
+									"className": "Part",
+									"children": [
+										{
+											"name": "Gui",
+											"className": "BillboardGui",
+											"filePaths": [],
+											"children": [
+												{
+													"name": "Container",
+													"className": "CanvasGroup",
+													"filePaths": [],
+													"children": [
+														{
+															"name": "SmallPointInjury",
+															"className": "TextLabel",
+															"filePaths": [],
+															"children": [
+																{
+																	"name": "Stroke",
+																	"className": "UIStroke",
+																	"filePaths": [],
+																	"children": []
+																}
+															]
+														},
+														{
+															"name": "NPCStreakAdd",
+															"className": "TextLabel",
+															"filePaths": [],
+															"children": [
+																{
+																	"name": "Stroke",
+																	"className": "UIStroke",
+																	"filePaths": [],
+																	"children": []
+																},
+																{
+																	"name": "Gradient",
+																	"className": "UIGradient",
+																	"filePaths": [],
+																	"children": []
+																}
+															]
+														}
+													]
+												}
+											]
+										}
+									],
+									"filePaths": [
+										"Assets/Replicated/FX/TextDisplay.rbxm"
+									]
+								}
+							],
+							"filePaths": [
+								"Assets/Replicated/FX"
 							]
 						}
 					],

@@ -133,13 +133,25 @@ local function RunResetNPCPositioning(Model: Model)
 	Model:SetAttribute("Locked", false)
 end
 
+local function ApplyPushForce(To: BasePart, Direction: Vector3, Power: number)
+	To.AssemblyLinearVelocity = Direction * Power + Vector3.new(0, Power * 0.2, 0)
+
+	-- Enable the trail only if given enough power
+	if Power < 120 then return end
+	local BaseLaunchTrail = To:FindFirstChild("BaseLaunchTrail") :: Trail?
+	if not BaseLaunchTrail then return end
+
+	BaseLaunchTrail.Enabled = true
+	task.delay(2, function()
+		BaseLaunchTrail.Enabled = false
+	end)
+end
+
 ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 -- Public API
 ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 function PushService.PushModel(Player: Player?, Model: Model, RootModel: Model?): boolean
-	if not Model then return false end
-	if not Model.PrimaryPart then return false end
 	if Model:GetAttribute("Locked") or Model:GetAttribute("Ragdoll") then return false end
 	
 	if not Player and RootModel and ModelRagdolls[RootModel] and #ModelRagdolls[RootModel].Pushers > 0 then
@@ -263,7 +275,7 @@ function PushService.AttemptPush(Player: Player, AimDirection: number)
 				PushService.PushModel(Player, OtherPlayer.Character)
 				DataService.IncrementIndex(Player, {"PlayStats", "PlayerPushes"}, 1, true)
 
-				OtherRoot.AssemblyLinearVelocity = RootCF.LookVector * FinalPower + Vector3.new(0, FinalPower * 0.2, 0)
+				ApplyPushForce(OtherRoot, RootCF.LookVector, FinalPower)
 
 				-- Stop them from ragdolling, but make them immune
 				task.wait(RAGDOLL_TIME)
@@ -294,7 +306,7 @@ function PushService.AttemptPush(Player: Player, AimDirection: number)
 				TrophyService.UpdateMultipleTrophiesProgress(Player, {"PushNPCs_5", "PushNPCs_10", "PushNPCs_25"}, {1, 1, 1})
 			end
 			task.wait()
-			OtherRoot.AssemblyLinearVelocity = RootCF.LookVector * FinalPower + Vector3.new(0, FinalPower * 0.2, 0)
+			ApplyPushForce(OtherRoot, RootCF.LookVector, FinalPower)
 		end)
 	end
 

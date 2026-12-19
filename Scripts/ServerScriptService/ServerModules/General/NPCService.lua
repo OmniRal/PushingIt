@@ -168,7 +168,7 @@ local function GetPathNodes()
 	end
 
 	TotalNodes = #List
-	warn(Nodes)
+	--warn(Nodes)
 
     -- Destroy all the nodes in workspace
 	if KEEP_NODES then return end
@@ -488,7 +488,23 @@ function NPCService.Spawn(ThisPoint: CFrame? | string?, Rarity: string?, Name: s
 		RagdollService.SetRagdoll_R6(NewNPC, "NPCs")
 	end
 
+	-- Add trails inside the NPC
+	local Attach_A = Instance.new("Attachment")
+	Attach_A.Name = "A"
+	Attach_A.Position = Vector3.new(0, 1.5, 0)
+	Attach_A.Parent = NewNPC.HumanoidRootPart
+	local Attach_B = Instance.new("Attachment")
+	Attach_B.Name = "B"
+	Attach_B.Position = Vector3.new(0, -2, 0)
+	Attach_B.Parent = NewNPC.HumanoidRootPart
+	local BaseLaunchTrail = Assets.FX.BaseLaunchTrail:Clone()
+	BaseLaunchTrail.Attachment0 = Attach_A
+	BaseLaunchTrail.Attachment1 = Attach_B
+	BaseLaunchTrail.Enabled = false
+	BaseLaunchTrail.Parent = NewNPC.HumanoidRootPart
+
 	task.defer(function()
+		-- Do some set up after the NPC spawns in
 		NewNPC:GetAttributeChangedSignal("Ragdoll"):Connect(function()
 			if not NewNPC:GetAttribute("Ragdoll") then return end
 			NewNPC:SetAttribute("Voiceline", 2)

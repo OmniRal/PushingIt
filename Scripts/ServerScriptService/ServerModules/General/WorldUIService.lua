@@ -44,7 +44,7 @@ end
 function WorldUIService:Deferred()
 
     -- Prepare TextDisplay asset
-    for _, Label in Assets.Particles.TextDisplay.Gui.Container:GetChildren() do
+    for _, Label in Assets.FX.TextDisplay.Gui.Container:GetChildren() do
         if not Label then continue end
         Label.Visible = false
     end
