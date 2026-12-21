@@ -386,7 +386,6 @@ function NPCService.Spawn(ThisPoint: CFrame? | string?, Rarity: string?, Name: s
     Description.Parent = NewNPC
     NewNPC:AddTag("NPC")
     NewNPC.Parent = NPCFolder
-
 	
     local Success, Error = pcall(function() 
         NewNPC.Humanoid:ApplyDescriptionAsync(Description)

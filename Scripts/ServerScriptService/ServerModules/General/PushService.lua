@@ -17,6 +17,7 @@ local ServerScriptService = game:GetService("ServerScriptService")
 -- Modules
 ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
+local LineOfSightService = require(ServerScriptService.Source.ServerModules.Other.LineOfSightService)
 local Remotes = require(ReplicatedStorage.Source.Pronghorn.Remotes)
 local New = require(ReplicatedStorage.Source.Pronghorn.New)
 
@@ -25,7 +26,7 @@ local SharedGlobalValues = require(ReplicatedStorage.Source.SharedModules.Top.Sh
 
 local DataService = require(ServerScriptService.Source.ServerModules.Top.DataService)
 local TrophyService = require(ServerScriptService.Source.ServerModules.Player.TrophyService)
-local Utility = require(ReplicatedStorage.Source.SharedModules.General.Utility)
+local Utility_Players = require(ReplicatedStorage.Source.SharedModules.General.Utility.Players)
 
 ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 -- Constants
@@ -67,6 +68,9 @@ local PlayerVals: {
 local ModelRagdolls: {
 	[Model]: {Pushers: {Player}}
 } = {}
+
+local SharedAssets = ReplicatedStorage.Assets
+local RNG = Random.new()
 
 ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 -- Private Functions
@@ -147,9 +151,64 @@ local function ApplyPushForce(To: BasePart, Direction: Vector3, Power: number)
 	end)
 end
 
+-- Helper to quick toggle push charge fx in a players hands
+local function TogglePushChargeFX(Hands: {BasePart}, SetTo: boolean)
+	for _, Hand in Hands do
+		if not Hand then continue end
+		local FXPoint = Hand:FindFirstChild("PushChargeFX") :: Attachment?
+		if not FXPoint then continue end
+		
+		for _, FX in FXPoint:GetChildren() do
+			FX.Enabled = SetTo
+		end
+	end
+end
+
+local function EmitPushActionFX(Root: BasePart)
+	local FXPoint = Root:FindFirstChild("PushActionFX") :: Attachment?
+	if not FXPoint then return end
+
+	for _, FX in FXPoint:GetChildren() do
+		local EmitRange = FX:GetAttribute("EmitRange") :: NumberRange?
+		if EmitRange then
+			EmitRange = RNG:NextInteger(EmitRange.Min, EmitRange.Max)
+		end
+		FX:Emit(EmitRange or 1)
+	end
+end
+
 ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 -- Public API
 ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+-- Equip particles based on the push animation the player has equipped
+function PushService.AddPushingFX(Player: Player, Char: Model, Root: BasePart)
+	local LeftHand = Char:FindFirstChild("LeftHand") :: BasePart?
+	local RightHand = Char:FindFirstChild("RightHand") :: BasePart?
+	if not LeftHand or not RightHand then warn(`Left or Right Hand is missing in {Char.Name}`); return end
+
+	-- Clean up old ones if they exist
+	New.Clean(Root, "PushActionFX")
+	New.Clean(LeftHand, "PushChargeFX")
+	New.Clean(RightHand, "PushChargeFX")
+
+	local Equipped = DataService.GetIndex(Player, "EquippedPushAnimation")
+	local ActionFXPoint = SharedAssets.FX.PushAction:FindFirstChild(Equipped) :: Attachment?
+	local ChargeFXPoint = SharedAssets.FX.PushCharge:FindFirstChild(Equipped) :: Attachment?
+	if not ActionFXPoint or not ChargeFXPoint then warn(`{Equipped} does not have particles in the FX folder!`); return end
+
+	local NewActionFX = ActionFXPoint:Clone()
+	NewActionFX.Name = "PushActionFX"
+	NewActionFX.Parent = Root
+
+	-- Add to both hands
+	-- TODO: Maybe later it can check for only a single hand?
+	for _, Part in {LeftHand, RightHand} do
+		local NewChargeFX = ChargeFXPoint:Clone()
+		NewChargeFX.Name = "PushChargeFX"
+		NewChargeFX.Parent = Part
+	end
+end
 
 function PushService.PushModel(Player: Player?, Model: Model, RootModel: Model?): boolean
 	if Model:GetAttribute("Locked") or Model:GetAttribute("Ragdoll") then return false end
@@ -216,13 +275,14 @@ function PushService.StartPushCharge(Player: Player)
 	local PVals, PData = PlayerVals[Player], DataService.GetSkills(Player)
 	if not PVals or not PData then return end
 	
-	local Alive: boolean, _, Root: BasePart = Utility.Players.CheckAlive(Player)
-	if not Alive or not Root then return end
+	local Alive: boolean, _, _, Root: BasePart?, Hands: {BasePart}? = Utility_Players.CheckAlive(Player, {"LeftHand", "RightHand"}, true)
+	if not Alive or not Root or not Hands then return end
 	
 	local CooldownTime = SharedGlobalValues.PushCooldown_Base - (SharedGlobalValues.PushCooldown_Subtract * (PData.PushCooldown - 1))
 	if os.clock() < PVals.PushDone + CooldownTime then return -1 end
 
 	PVals.PushChargeStarted = os.clock()
+	TogglePushChargeFX(Hands, true)
 
 	return true
 end
@@ -232,8 +292,8 @@ function PushService.AttemptPush(Player: Player, AimDirection: number)
 	local PVals, PData = PlayerVals[Player], DataService.GetSkills(Player)
 	if not PVals or not PData then return end
 	
-	local Alive: boolean, _, _, Root: BasePart = Utility.Players.CheckAlive(Player)
-	if not Alive or not Root then return end
+	local Alive: boolean, _, _, Root: BasePart?, Hands: {BasePart}? = Utility_Players.CheckAlive(Player, {"LeftHand", "RightHand"}, true)
+	if not Alive or not Root or not Hands then return end
 	
 	local CooldownTime = SharedGlobalValues.PushCooldown_Base - (SharedGlobalValues.PushCooldown_Subtract * (PData.PushCooldown - 1))
 	if os.clock() < PVals.PushDone + CooldownTime then return -1 end
@@ -310,6 +370,9 @@ function PushService.AttemptPush(Player: Player, AimDirection: number)
 		end)
 	end
 
+	EmitPushActionFX(Root)
+	TogglePushChargeFX(Hands, false)
+
 	return true
 end
 
@@ -317,8 +380,8 @@ function PushService.AttemptDodge(Player: Player)
 	local PVals, PData = PlayerVals[Player], DataService.GetSkills(Player)
 	if not PVals or not PData then return end
 	
-	local Alive: boolean, Char: Model, _, Root: BasePart = Utility.Players.CheckAlive(Player)
-	if not Alive or not Char then return end
+	local Alive: boolean, Char: Model?, _, Root: BasePart? = Utility_Players.CheckAlive(Player)
+	if not Alive or not Char or not Root then return end
 
 	local CooldownTime = SharedGlobalValues.DodgeCooldown_Base - (SharedGlobalValues.DodgeCooldown_Subtract * (PData.DodgeCooldown - 1))
 	if os.clock() < PVals.DodgeDone + CooldownTime then return -1 end
@@ -429,7 +492,14 @@ function PushService.PlayerAdded(Player: Player)
 		
 		CheckedStartTimer = true
 		DataService.StartTimer(Player)
+
+		-- Add push FX
+		PushService.AddPushingFX(Player, Char, Root)
 	end)
+
+	if Player.Character then
+		PushService.AddPushingFX(Player, Player.Character, Player.Character:FindFirstChild("HumanoidRootPart") :: BasePart)
+	end
 	
 	if CheckedStartTimer then return end
 	DataService.StartTimer(Player)

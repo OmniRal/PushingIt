@@ -100,9 +100,14 @@ local ProfileTemplate = {
 	},
 
 	Trophies = {},
+
+	EquippedPushAnimation = "Standard",
+	PushAnimations = {
+		["Standard"] = {Time = 0, New = false}
+	}, -- The different push animations the player owns
 }
 
-local ProfileStore = ProfileService.GetProfileStore('OmniBlot_PushingIt_Alpha_76', ProfileTemplate)
+local ProfileStore = ProfileService.GetProfileStore('OmniBlot_PushingIt_Alpha_77', ProfileTemplate)
 local Profiles = {}
 
 local UpgradeSkillRequests: {[Player]: boolean} = {}

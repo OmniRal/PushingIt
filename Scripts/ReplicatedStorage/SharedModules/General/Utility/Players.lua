@@ -30,7 +30,7 @@ local Players = {}
 -- Public API
 ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
-function Players.CheckAlive(Player: Player, GetParts: {string}?): (boolean, Model?, Humanoid?, BasePart?, {}?)
+function Players.CheckAlive(Player: Player, GetParts: {string}?, KeepPartsPacked: boolean?): (boolean, Model?, Humanoid?, BasePart?, {}?)
     if not Player then return false end
     if not Player.Character then return false end
     local Human, Root = Player.Character:FindFirstChild("Humanoid"), Player.Character:FindFirstChild("HumanoidRootPart")
@@ -44,7 +44,11 @@ function Players.CheckAlive(Player: Player, GetParts: {string}?): (boolean, Mode
             table.insert(GotParts, Player.Character[Name])
         end
 
-        return true, Player.Character, Human, Root, unpack(GotParts)
+		if not KeepPartsPacked then
+        	return true, Player.Character, Human, Root, unpack(GotParts)
+		else
+			return true, Player.Character, Human, Root, GotParts
+		end
     end
 
     return true, Player.Character, Human, Root
