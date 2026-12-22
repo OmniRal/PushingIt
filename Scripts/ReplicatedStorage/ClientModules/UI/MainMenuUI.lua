@@ -434,8 +434,39 @@ local function SetupShop()
 	end)
 end
 
+-- Update which menu pings should be visible
 local function UpdateNew()
 	if not Menu then return end
+
+	local SomethingIsNew = false
+
+	-- First reset all the main tab pings
+	Menu.Tabs.Stuff.Frame.Label.Ping.Visible = false
+
+	-- Check each Stuff tab to see which item has its New attribute to true
+	for _, StuffTabWindow in Menu.Base.Tabs.Stuff:GetChildren() do
+		local Scroller = StuffTabWindow:FindFirstChild("Scroller") :: ScrollingFrame?
+		if not Scroller then continue end
+
+		local StuffTabButton = Menu.Base.Tabs.Stuff.Tabs:FindFirstChild(StuffTabWindow.Name)
+		if not StuffTabButton then continue end
+
+		local TabNew = false
+		for _, Item in Scroller:GetChildren() do
+			if not Item:GetAttribute("New") then continue end
+			TabNew = true
+			break
+		end
+
+		StuffTabButton.Frame.Label.Ping.Visible = TabNew
+
+		if not TabNew then continue end
+
+		Menu.Tabs.Stuff.Frame.Label.Ping.Visible = TabNew
+		SomethingIsNew = true
+	end
+
+	MenuButton.Container.Ping.Visible = SomethingIsNew
 end
 
 ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
@@ -521,6 +552,7 @@ function MainMenuUI.UpdateStuff_NPC()
 			Frame:SetAttribute("New", false)
 			Frame:GetAttributeChangedSignal("New"):Connect(function()
 				Frame.Container.Main.Viewport.Ping.Visible = Frame:GetAttribute("New")
+				UpdateNew()
 			end)
 
 			local Success, Error = pcall(function() NewNPC.Humanoid:ApplyDescriptionAsync(Description) end)
@@ -562,6 +594,7 @@ function MainMenuUI.UpdateStuff_Stickers()
 			Frame:SetAttribute("New", false)
 			Frame:GetAttributeChangedSignal("New"):Connect(function()
 				Frame.Container.Main.Icon.Ping.Visible = Frame:GetAttribute("New")
+				UpdateNew()
 			end)
 		end
 
@@ -596,6 +629,7 @@ function MainMenuUI.UpdateStuff_Trophies()
 		Frame:SetAttribute("New", false)
 		Frame:GetAttributeChangedSignal("New"):Connect(function()
 			Frame.Container.Main.Icon.Ping.Visible = Frame:GetAttribute("New")
+			UpdateNew()
 		end)
 	end
 

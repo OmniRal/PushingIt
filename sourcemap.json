@@ -6874,7 +6874,21 @@
 																									"name": "Label",
 																									"className": "TextLabel",
 																									"filePaths": [],
-																									"children": []
+																									"children": [
+																										{
+																											"name": "Ping",
+																											"className": "ImageLabel",
+																											"filePaths": [],
+																											"children": [
+																												{
+																													"name": "UIAspectRatioConstraint",
+																													"className": "UIAspectRatioConstraint",
+																													"filePaths": [],
+																													"children": []
+																												}
+																											]
+																										}
+																									]
 																								},
 																								{
 																									"name": "Stroke",
@@ -6906,7 +6920,21 @@
 																									"name": "Label",
 																									"className": "TextLabel",
 																									"filePaths": [],
-																									"children": []
+																									"children": [
+																										{
+																											"name": "Ping",
+																											"className": "ImageLabel",
+																											"filePaths": [],
+																											"children": [
+																												{
+																													"name": "UIAspectRatioConstraint",
+																													"className": "UIAspectRatioConstraint",
+																													"filePaths": [],
+																													"children": []
+																												}
+																											]
+																										}
+																									]
 																								},
 																								{
 																									"name": "Stroke",
@@ -6938,7 +6966,21 @@
 																									"name": "Label",
 																									"className": "TextLabel",
 																									"filePaths": [],
-																									"children": []
+																									"children": [
+																										{
+																											"name": "Ping",
+																											"className": "ImageLabel",
+																											"filePaths": [],
+																											"children": [
+																												{
+																													"name": "UIAspectRatioConstraint",
+																													"className": "UIAspectRatioConstraint",
+																													"filePaths": [],
+																													"children": []
+																												}
+																											]
+																										}
+																									]
 																								},
 																								{
 																									"name": "Stroke",
@@ -7684,19 +7726,6 @@
 																	"className": "Frame",
 																	"filePaths": [],
 																	"children": []
-																},
-																{
-																	"name": "Ping",
-																	"className": "ImageLabel",
-																	"filePaths": [],
-																	"children": [
-																		{
-																			"name": "UIAspectRatioConstraint",
-																			"className": "UIAspectRatioConstraint",
-																			"filePaths": [],
-																			"children": []
-																		}
-																	]
 																}
 															]
 														},
