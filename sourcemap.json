@@ -1478,6 +1478,56 @@
 									]
 								},
 								{
+									"name": "PushAction",
+									"className": "Folder",
+									"children": [
+										{
+											"name": "Standard",
+											"className": "Attachment",
+											"filePaths": [],
+											"children": [
+												{
+													"name": "Wind",
+													"className": "ParticleEmitter",
+													"filePaths": [],
+													"children": []
+												}
+											]
+										}
+									],
+									"filePaths": [
+										"Assets/Replicated/FX/PushAction.rbxm"
+									]
+								},
+								{
+									"name": "PushCharge",
+									"className": "Folder",
+									"children": [
+										{
+											"name": "Standard",
+											"className": "Attachment",
+											"filePaths": [],
+											"children": [
+												{
+													"name": "Lines",
+													"className": "ParticleEmitter",
+													"filePaths": [],
+													"children": []
+												},
+												{
+													"name": "Dots",
+													"className": "ParticleEmitter",
+													"filePaths": [],
+													"children": []
+												}
+											]
+										}
+									],
+									"filePaths": [
+										"Assets/Replicated/FX/PushCharge.rbxm"
+									]
+								},
+								{
 									"name": "TextDisplay",
 									"className": "Part",
 									"children": [
@@ -1530,56 +1580,6 @@
 									],
 									"filePaths": [
 										"Assets/Replicated/FX/TextDisplay.rbxm"
-									]
-								},
-								{
-									"name": "PushCharge",
-									"className": "Folder",
-									"children": [
-										{
-											"name": "Standard",
-											"className": "Attachment",
-											"filePaths": [],
-											"children": [
-												{
-													"name": "Lines",
-													"className": "ParticleEmitter",
-													"filePaths": [],
-													"children": []
-												},
-												{
-													"name": "Dots",
-													"className": "ParticleEmitter",
-													"filePaths": [],
-													"children": []
-												}
-											]
-										}
-									],
-									"filePaths": [
-										"Assets/Replicated/FX/PushCharge.rbxm"
-									]
-								},
-								{
-									"name": "PushAction",
-									"className": "Folder",
-									"children": [
-										{
-											"name": "Standard",
-											"className": "Attachment",
-											"filePaths": [],
-											"children": [
-												{
-													"name": "Wind",
-													"className": "ParticleEmitter",
-													"filePaths": [],
-													"children": []
-												}
-											]
-										}
-									],
-									"filePaths": [
-										"Assets/Replicated/FX/PushAction.rbxm"
 									]
 								}
 							],
@@ -6793,7 +6793,21 @@
 																													"name": "Viewport",
 																													"className": "ViewportFrame",
 																													"filePaths": [],
-																													"children": []
+																													"children": [
+																														{
+																															"name": "Ping",
+																															"className": "ImageLabel",
+																															"filePaths": [],
+																															"children": [
+																																{
+																																	"name": "UIAspectRatioConstraint",
+																																	"className": "UIAspectRatioConstraint",
+																																	"filePaths": [],
+																																	"children": []
+																																}
+																															]
+																														}
+																													]
 																												},
 																												{
 																													"name": "FlavorText",
@@ -7047,7 +7061,21 @@
 																													"name": "Icon",
 																													"className": "ImageLabel",
 																													"filePaths": [],
-																													"children": []
+																													"children": [
+																														{
+																															"name": "Ping",
+																															"className": "ImageLabel",
+																															"filePaths": [],
+																															"children": [
+																																{
+																																	"name": "UIAspectRatioConstraint",
+																																	"className": "UIAspectRatioConstraint",
+																																	"filePaths": [],
+																																	"children": []
+																																}
+																															]
+																														}
+																													]
 																												},
 																												{
 																													"name": "FlavorText",
@@ -7186,6 +7214,19 @@
 																															"className": "UIStroke",
 																															"filePaths": [],
 																															"children": []
+																														},
+																														{
+																															"name": "Ping",
+																															"className": "ImageLabel",
+																															"filePaths": [],
+																															"children": [
+																																{
+																																	"name": "UIAspectRatioConstraint",
+																																	"className": "UIAspectRatioConstraint",
+																																	"filePaths": [],
+																																	"children": []
+																																}
+																															]
 																														}
 																													]
 																												},
@@ -7620,7 +7661,21 @@
 																			"name": "Label",
 																			"className": "TextLabel",
 																			"filePaths": [],
-																			"children": []
+																			"children": [
+																				{
+																					"name": "Ping",
+																					"className": "ImageLabel",
+																					"filePaths": [],
+																					"children": [
+																						{
+																							"name": "UIAspectRatioConstraint",
+																							"className": "UIAspectRatioConstraint",
+																							"filePaths": [],
+																							"children": []
+																						}
+																					]
+																				}
+																			]
 																		}
 																	]
 																},
@@ -7629,6 +7684,19 @@
 																	"className": "Frame",
 																	"filePaths": [],
 																	"children": []
+																},
+																{
+																	"name": "Ping",
+																	"className": "ImageLabel",
+																	"filePaths": [],
+																	"children": [
+																		{
+																			"name": "UIAspectRatioConstraint",
+																			"className": "UIAspectRatioConstraint",
+																			"filePaths": [],
+																			"children": []
+																		}
+																	]
 																}
 															]
 														},
@@ -7658,7 +7726,21 @@
 																			"name": "Label",
 																			"className": "TextLabel",
 																			"filePaths": [],
-																			"children": []
+																			"children": [
+																				{
+																					"name": "Ping",
+																					"className": "ImageLabel",
+																					"filePaths": [],
+																					"children": [
+																						{
+																							"name": "UIAspectRatioConstraint",
+																							"className": "UIAspectRatioConstraint",
+																							"filePaths": [],
+																							"children": []
+																						}
+																					]
+																				}
+																			]
 																		}
 																	]
 																},
@@ -7696,7 +7778,21 @@
 																			"name": "Label",
 																			"className": "TextLabel",
 																			"filePaths": [],
-																			"children": []
+																			"children": [
+																				{
+																					"name": "Ping",
+																					"className": "ImageLabel",
+																					"filePaths": [],
+																					"children": [
+																						{
+																							"name": "UIAspectRatioConstraint",
+																							"className": "UIAspectRatioConstraint",
+																							"filePaths": [],
+																							"children": []
+																						}
+																					]
+																				}
+																			]
 																		}
 																	]
 																},
@@ -7734,7 +7830,21 @@
 																			"name": "Label",
 																			"className": "TextLabel",
 																			"filePaths": [],
-																			"children": []
+																			"children": [
+																				{
+																					"name": "Ping",
+																					"className": "ImageLabel",
+																					"filePaths": [],
+																					"children": [
+																						{
+																							"name": "UIAspectRatioConstraint",
+																							"className": "UIAspectRatioConstraint",
+																							"filePaths": [],
+																							"children": []
+																						}
+																					]
+																				}
+																			]
 																		}
 																	]
 																},

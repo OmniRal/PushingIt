@@ -200,9 +200,11 @@ local function UpdateSubTabVisuals(_, Tab: any, Window: any?)
 
 	if not Hover and not Pressed then
 		Tab.Frame.Label.Size = UDim2.fromScale(0.9, 0.9)
+
 	elseif Hover and not Pressed then
 		Tab.Frame.Label.Size = UDim2.fromScale(1, 1)
 		UISounds.Hover:Play()
+
 	elseif Pressed then
 		Tab.Frame.Label.Size = UDim2.fromScale(0.6, 0.6)
 		UISounds.Pressed:Play()
@@ -432,6 +434,10 @@ local function SetupShop()
 	end)
 end
 
+local function UpdateNew()
+	if not Menu then return end
+end
+
 ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 -- Public API
 ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
@@ -447,6 +453,7 @@ function MainMenuUI.UpdateStuff_NPC()
 		local Frame = Stuff.Noobs.Scroller:FindFirstChild(Name)
 		if Frame then
 			Frame.Container.Info.Amount.Text = Data.Pushes
+
 		else
 			Frame = Stuff.Noobs.Scroller.OG:Clone()
 			Frame.Name = Name
@@ -511,6 +518,11 @@ function MainMenuUI.UpdateStuff_NPC()
 			Frame.Visible = true
 			Frame.Parent = Stuff.Noobs.Scroller
 
+			Frame:SetAttribute("New", false)
+			Frame:GetAttributeChangedSignal("New"):Connect(function()
+				Frame.Container.Main.Viewport.Ping.Visible = Frame:GetAttribute("New")
+			end)
+
 			local Success, Error = pcall(function() NewNPC.Humanoid:ApplyDescriptionAsync(Description) end)
 			if not Success then warn(Error) end
 		end
@@ -546,6 +558,11 @@ function MainMenuUI.UpdateStuff_Stickers()
 			Frame.Container.Info.Amount.Text = Data.Amount
 			Frame.Visible = true
 			Frame.Parent = Stuff.Stickers.Scroller
+
+			Frame:SetAttribute("New", false)
+			Frame:GetAttributeChangedSignal("New"):Connect(function()
+				Frame.Container.Main.Icon.Ping.Visible = Frame:GetAttribute("New")
+			end)
 		end
 
 		TotalCells += 1
@@ -575,6 +592,11 @@ function MainMenuUI.UpdateStuff_Trophies()
 		Frame.Size = UDim2.new(1, 0, 0, Stuff.Trophies.Scroller.AbsoluteSize.Y / 2)
 		Frame.Visible = true
 		Frame.Parent = Stuff.Trophies.Scroller
+
+		Frame:SetAttribute("New", false)
+		Frame:GetAttributeChangedSignal("New"):Connect(function()
+			Frame.Container.Main.Icon.Ping.Visible = Frame:GetAttribute("New")
+		end)
 	end
 
 	Util_UI.UpdateSingleScroller_B(Stuff.Trophies.Scroller, Stuff.Trophies.Scroller.ListLayout, "Y")
