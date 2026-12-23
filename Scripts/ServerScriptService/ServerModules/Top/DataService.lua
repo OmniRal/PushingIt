@@ -214,13 +214,13 @@ local function RequestNotNew(Player: Player, ItemDestination: {string}): boolean
 	if not PData then return false end
 
 	local GotItem = PData
-	for n, Sub in ipairs(ItemDestination) do
+	for _, Sub in ipairs(ItemDestination) do
 		if not GotItem[Sub] then return false end
-		if n ~= #ItemDestination then continue end
-		if GotItem.New == nil then return false end
-		GotItem.New = false
-		break
+		GotItem = GotItem[Sub]
 	end
+
+	if GotItem.New == nil then return false end
+	GotItem.New = false
 
 	return true
 end
@@ -461,6 +461,7 @@ function DataService.UpdateTrophyProgress(Player: Player, TrophyName: string, By
     local CurrentTime = os.date("*t")
     PData.Trophies[TrophyName].Complete = true
     PData.Trophies[TrophyName].Date = CurrentTime.year .. ":" .. CurrentTime.month .. ":" .. CurrentTime.day .. ":" .. CurrentTime.hour .. ":" .. CurrentTime.min
+	PData.Trophies[TrophyName].New = true
 
 	return true
 end

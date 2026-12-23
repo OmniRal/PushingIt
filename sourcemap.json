@@ -6702,7 +6702,7 @@
 																					"children": [
 																						{
 																							"name": "OG",
-																							"className": "Frame",
+																							"className": "ImageButton",
 																							"filePaths": [],
 																							"children": [
 																								{
@@ -7012,7 +7012,7 @@
 																					"children": [
 																						{
 																							"name": "OG",
-																							"className": "Frame",
+																							"className": "ImageButton",
 																							"filePaths": [],
 																							"children": [
 																								{
@@ -7159,7 +7159,7 @@
 																					"children": [
 																						{
 																							"name": "OG",
-																							"className": "Frame",
+																							"className": "ImageButton",
 																							"filePaths": [],
 																							"children": [
 																								{
@@ -7265,6 +7265,25 @@
 																																{
 																																	"name": "UIAspectRatioConstraint",
 																																	"className": "UIAspectRatioConstraint",
+																																	"filePaths": [],
+																																	"children": []
+																																}
+																															]
+																														},
+																														{
+																															"name": "TrueIcon",
+																															"className": "ImageLabel",
+																															"filePaths": [],
+																															"children": [
+																																{
+																																	"name": "Corner",
+																																	"className": "UICorner",
+																																	"filePaths": [],
+																																	"children": []
+																																},
+																																{
+																																	"name": "Stroke",
+																																	"className": "UIStroke",
 																																	"filePaths": [],
 																																	"children": []
 																																}

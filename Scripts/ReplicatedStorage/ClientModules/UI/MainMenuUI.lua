@@ -73,6 +73,25 @@ local AnimTime = UI_Info.BaseAnimTime
 -- Private Functions
 ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
+local function UpdateStuffItemVisuals(Item: ImageButton, Icon: GuiLabel, BaseSize: UDim2, ItemDestination: {string})
+	local Hover, Pressed = Item:GetAttribute("Hover") :: boolean, Item:GetAttribute("Pressed") :: boolean
+	
+	if not Hover or not Pressed then
+		Icon.Size = BaseSize
+		
+	elseif Hover and not Pressed then
+		Icon.Size = UDim2.fromScale(BaseSize.X.Scale * 1.1, BaseSize.Y.Scale * 1.1)
+
+	elseif Hover and Pressed then
+		Icon.Size = UDim2.fromScale(BaseSize.X.Scale * 0.75, BaseSize.Y.Scale * 0.75)
+
+	end
+
+	if not Item:GetAttribute("New") then return end
+	Item:SetAttribute("New", false)
+	DataService:RequestNotNew(ItemDestination)
+end
+
 local function UpdateBase()
 	if not Tabs[CurrentTab] then return end
 	local Tab = Tabs[CurrentTab]
@@ -557,6 +576,11 @@ function MainMenuUI.UpdateStuff_NPC()
 
 			local Success, Error = pcall(function() NewNPC.Humanoid:ApplyDescriptionAsync(Description) end)
 			if not Success then warn(Error) end
+
+			BasicInteractions.AddButton(Frame)
+			BasicInteractions.ConnectFXInteractionsFN(Frame, UpdateStuffItemVisuals, nil, nil, true, true, Frame.Container.Main.Viewport, UDim2.fromScale(1, 1), {"NPCs", Name})
+
+			Frame:SetAttribute("New", Data.New)
 		end
 
 		TotalCells += 1
@@ -596,6 +620,11 @@ function MainMenuUI.UpdateStuff_Stickers()
 				Frame.Container.Main.Icon.Ping.Visible = Frame:GetAttribute("New")
 				UpdateNew()
 			end)
+
+			BasicInteractions.AddButton(Frame)
+			BasicInteractions.ConnectFXInteractionsFN(Frame, UpdateStuffItemVisuals, nil, nil, true, true, Frame.Container.Main.Icon, UDim2.fromScale(0.8, 0.8), {"Stickers", Name})
+
+			Frame:SetAttribute("New", Data.New)
 		end
 
 		TotalCells += 1
@@ -619,7 +648,7 @@ function MainMenuUI.UpdateStuff_Trophies()
 		Frame = Stuff.Trophies.Scroller.OG:Clone()
 		Frame.Name = Name
 		Frame.Container.Top.Title.Text = ThisInfo.DisplayName
-		Frame.Container.Main.Icon.Image = "rbxassetid://" .. ThisInfo.Icon
+		Frame.Container.Main.Icon.TrueIcon.Image = "rbxassetid://" .. ThisInfo.Icon
 		Frame.Container.Main.Box.Description.Text = ThisInfo.Description
 		Frame.Container.Bottom.Date.Text = Utility.FormatTime(Data.Time)
 		Frame.Size = UDim2.new(1, 0, 0, Stuff.Trophies.Scroller.AbsoluteSize.Y / 2)
@@ -631,6 +660,11 @@ function MainMenuUI.UpdateStuff_Trophies()
 			Frame.Container.Main.Icon.Ping.Visible = Frame:GetAttribute("New")
 			UpdateNew()
 		end)
+
+		BasicInteractions.AddButton(Frame)
+		BasicInteractions.ConnectFXInteractionsFN(Frame, UpdateStuffItemVisuals, nil, nil, true, true, Frame.Container.Main.Icon.TrueIcon, UDim2.fromScale(1, 1), {"Trophie", Name})
+
+		Frame:SetAttribute("New", Data.New or false)
 	end
 
 	Util_UI.UpdateSingleScroller_B(Stuff.Trophies.Scroller, Stuff.Trophies.Scroller.ListLayout, "Y")
